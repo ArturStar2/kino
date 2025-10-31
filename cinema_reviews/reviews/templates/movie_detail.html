@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }} - КиноОтзывы</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <div class="uk-container uk-margin-top">
+        <h1 class="uk-heading-medium">{{ movie.title }}</h1>
+        <p class="uk-text-lead">Год: {{ movie.year }}</p>
+        <p class="uk-text-meta">Описание: {{ movie.description }}</p>
+        <p>Жанры: {{ movie.genres.all|join:", " }}</p>
+        <p class="uk-text-success">Средняя оценка: {{ avg_rating|floatformat:1 }}</p>
+        <p>Количество отзывов: {{ reviews.count }}</p>
+
+        <h2 class="uk-heading-line"><span>Отзывы:</span></h2>
+
+        {% for review in reviews %}
+        <div class="uk-card uk-card-default uk-card-body uk-margin-bottom">
+            <p>
+                <strong>
+                    <a href="{% url 'reviewer_detail' review.reviewer.id %}" class="uk-link-heading">
+                        {{ review.reviewer.name }}
+                    </a>
+                </strong>
+                (Оценка: {{ review.rating }})
+            </p>
+            <p>{{ review.text }}</p>
+            <p class="uk-text-meta">Дата: {{ review.published_at }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+</body>
+</html>

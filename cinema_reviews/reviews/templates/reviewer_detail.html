@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ reviewer.name }} - КиноОтзывы</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <div class="uk-container uk-margin-top">
+        <h1 class="uk-heading-medium">{{ reviewer.name }}</h1>
+        <p class="uk-text-lead">Возраст: {{ reviewer.age }}</p>
+        <p class="uk-text-meta">Город: {{ reviewer.city }}</p>
+
+        <h2 class="uk-heading-line"><span>Отзывы пользователя:</span></h2>
+
+        {% for review in reviews %}
+        <div class="uk-card uk-card-default uk-card-body uk-margin-bottom">
+            <p><a href="{% url 'movie_detail' review.movie.id %}">{{ review.movie.title }}</a></p>
+            <p class="uk-text-success">Оценка: {{ review.rating }}</p>
+            <p>Описание: {{ review.text }}</p>
+            <p class="uk-text-meta">Дата: {{ review.published_at }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+</body>
+</html>
